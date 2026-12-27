@@ -1,0 +1,4 @@
+interface:
+  display_name: "Allwinner Melis"
+  short_description: "Map Melis firmware, modules and storage constraints"
+  default_prompt: "Use $allwinner-melis to inventory this firmware and identify potential services for a native tile."

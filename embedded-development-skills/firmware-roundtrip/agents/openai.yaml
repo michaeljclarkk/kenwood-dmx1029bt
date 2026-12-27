@@ -1,0 +1,4 @@
+interface:
+  display_name: "Firmware Round Trip"
+  short_description: "Check firmware rebuilds, capacity and allowed changes"
+  default_prompt: "Use $firmware-roundtrip to inventory this package and verify that a rebuild preserves unrelated content."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Android Auto Retrofit"
+  short_description: "Assess wired projection on an existing head unit"
+  default_prompt: "Use $android-auto-retrofit to assess the supplied head unit and separate offline progress from hardware unknowns."

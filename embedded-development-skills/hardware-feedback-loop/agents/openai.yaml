@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hardware Feedback Loop"
+  short_description: "Choose one useful observation for a remote device"
+  default_prompt: "Use $hardware-feedback-loop to choose the next owner observation and turn it into a regression test."

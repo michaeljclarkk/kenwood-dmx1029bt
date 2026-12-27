@@ -1,0 +1,4 @@
+interface:
+  display_name: "Embedded Feature Integration"
+  short_description: "Build features around existing firmware services"
+  default_prompt: "Use $embedded-feature-integration to map this device's services and prototype a feature while preserving factory behaviour."

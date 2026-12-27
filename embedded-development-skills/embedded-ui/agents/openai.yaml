@@ -1,0 +1,4 @@
+interface:
+  display_name: "Embedded UI"
+  short_description: "Prototype device screens and test raw touch handling"
+  default_prompt: "Use $embedded-ui to prototype this panel and test the actual hit regions against the existing controls."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Firmware Emulation"
+  short_description: "Replay a failure across two packaged firmware builds"
+  default_prompt: "Use $firmware-emulation to reproduce this symptom and verify the changed package under the same inputs."

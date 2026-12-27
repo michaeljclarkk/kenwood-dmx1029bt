@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Preserve the original installer snapshot, including the Windows agent files.
+embedded-development-skills/**/agents/openai.yaml -text whitespace=cr-at-eol

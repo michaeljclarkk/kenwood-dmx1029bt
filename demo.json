@@ -1,0 +1,15 @@
+{
+  "evidence_format": 2,
+  "records": [
+    {
+      "operation": "inspect_file_strings",
+      "normalized_result": {
+        "strings": [
+          {"offset": 4608, "byte_length": 14, "value": "lab/launch.bmp"},
+          {"offset": 4656, "byte_length": 15, "value": "lab/launch.bmpZ"},
+          {"offset": 9216, "byte_length": 14, "value": "lab/launch.bmp"}
+        ]
+      }
+    }
+  ]
+}

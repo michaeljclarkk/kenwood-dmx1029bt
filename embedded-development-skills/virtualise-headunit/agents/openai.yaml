@@ -1,0 +1,4 @@
+interface:
+  display_name: "Virtualise Head Unit"
+  short_description: "Run a factory head unit UI and check guest traces"
+  default_prompt: "Use $virtualise-headunit to run the factory Home screen from this receiver update and compare guest execution before and after repacking."

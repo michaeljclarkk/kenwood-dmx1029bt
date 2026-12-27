@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:4vh auto;width:min(94vw,960px);background:#10151c;color:#ecf3fa;font:16px system-ui,sans-serif}
+h1{font-size:24px;margin:0 0 .6em} small{font-size:14px;font-weight:400;color:#b1c6d7}
+nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+button{font:inherit;color:inherit;background:#213147;padding:8px 14px;border:1px solid #475d77;border-radius:8px;cursor:pointer}
+button:hover{background:#345475} label{color:#78e4da;margin-left:auto}
+canvas{display:block;width:100%;touch-action:none;outline:1px solid #475d77;cursor:crosshair}
+output{color:#9fc0e3;font:14px monospace;overflow-wrap:anywhere}
+</style>
+<h1>Panel preview <small>Offline interaction model</small></h1>
+<nav><button id="connect">Attach device</button><button id="disconnect">Detach</button>
+<button id="home">Return</button><label><input type="checkbox" id="overlay" checked> Touch regions</label></nav>
+<canvas id="screen">Panel layout</canvas>
+<footer><output id="state"></output><output id="coords"></output></footer>
+<script>
+const model = __PANEL__;
+const el = id => document.getElementById(id);
+const view = el("screen"), ctx = view.getContext("2d");
+const [w,h] = model.size, [ox,oy,rw,rh] = model.raw_viewport;
+view.width=w; view.height=h;
+let generation=0, attached=false, busy=false, held=null, count=0, last="–";
+const shown = t => attached || !t.requires_device;
+function paint(){
+  ctx.fillStyle="#090f17"; ctx.fillRect(0,0,w,h);
+  for(const t of model.tiles.filter(shown)){
+    const [x,y,a,b]=t.box;
+    ctx.fillStyle=held===t?"#147e79":t.requires_device?"#125382":"#22334b";
+    ctx.fillRect(x,y,a,b);
+    ctx.fillStyle="#f2f7ff"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.font="600 "+Math.min(h*.055,b*.34)+"px system-ui";
+    ctx.fillText(t.label,x+a/2,y+b/2,a*.92);
+  }
+  if(el("overlay").checked){
+    ctx.strokeStyle="#78e4da"; ctx.lineWidth=Math.max(1,w/500); ctx.setLineDash([w/90,w/140]);
+    for(const t of model.tiles.filter(shown)){
+      const [x,y,a,b]=t.hit;
+      ctx.strokeRect((x-ox)*w/rw,(y-oy)*h/rh,a*w/rw,b*h/rh);
+    }
+  }
+  el("connect").textContent=attached?"Replace device":"Attach device";
+  el("state").textContent=[attached?"Device "+generation:"Disconnected",busy?"Busy":"Ready","Actions "+count,"Last "+last].join(" · ");
+}
+function reset(){held=null; busy=false; paint()}
+el("connect").onclick=()=>{generation++; attached=true; reset()};
+el("disconnect").onclick=()=>{attached=false; reset()};
+el("home").onclick=reset; el("overlay").onchange=paint;
+function touch(e){
+  if(!e.isPrimary) return;
+  const rect=view.getBoundingClientRect();
+  const u=(e.clientX-rect.left)/rect.width, v=(e.clientY-rect.top)/rect.height;
+  const x=ox+Math.floor(u*rw), y=oy+Math.floor(v*rh);
+  const target=model.tiles.find(t=>{
+    const [a,b,c,d]=t.hit;
+    return !busy && shown(t) && a<=x && x<a+c && b<=y && y<b+d;
+  });
+  el("coords").textContent="Screen "+Math.floor(u*w)+", "+Math.floor(v*h)+" · Raw "+x+", "+y;
+  if(e.type==="pointerdown"){view.setPointerCapture(e.pointerId); held=target}
+  else if(e.type==="pointerup"){
+    if(held && held===target){count++; last=held.id; busy=!!held.requires_device}
+    held=null;
+  } else if(held!==target || e.type==="pointercancel") held=null;
+  paint();
+}
+for(const type of ["pointerdown","pointermove","pointerup","pointercancel"]) view.addEventListener(type,touch);
+view.onlostpointercapture=()=>{held=null;paint()};
+paint();
+</script></html>
