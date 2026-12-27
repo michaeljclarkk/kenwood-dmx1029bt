@@ -2,6 +2,8 @@
 
 *Liberty STi V5.0 · 2005 Subaru Liberty 3.0R · Kenwood DMX1029BT-M*
 
+**NOTE — I’M NOT RESPONSIBLE FOR YOU BRICKING YOUR HEADUNITS.**
+
 About two years ago I started trying to reverse engineer the firmware on my Kenwood DMX1029BT.
 
 All I wanted to do was change the startup image.
