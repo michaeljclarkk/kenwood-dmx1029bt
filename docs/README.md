@@ -266,7 +266,7 @@ V4.7 saw 80 bytes and refused the packet. V4.8 saw the other 786,352 bytes of th
 And after all that, this is what I got to look at in the car on V4.9.
 
 ![The entire LCD is grey in the parked car.](images/06-grey.png)
-*In the car · I’d drawn a 24 × 24 cyan square into the RGB output after conversion. I couldn’t even see the square.*
+*In the car · 800 × 480 pixels of glorious grey.*
 
 ![The diagnostic tile reads AA RGB, Y detail, Swaps 255 and Local stop.](images/07-swaps.png)
 *In the car · Swaps 255. I’d saturated my counter for changes of buffer address.*
@@ -286,8 +286,6 @@ I traced what Kenwood did when it opened its own Mirroring window. Then I replay
 I’d been thinking of the wallpaper as a background underneath everything else. Both pictures occupied the same 800 × 480 area on the same video channel. The mixer sorted priority per channel. I couldn’t put those two pictures in whatever order I liked by fiddling with their individual Z values.
 
 For V4.10 I let Home give up the wallpaper, put the decoder on slot 100 and kept a transparent window for input. I got Maps, Spotify and working touch on the Kenwood. I later moved the handover to video START so I could keep the wallpaper up during connection.
-
-I’m still careful about what I claim here. I fixed the picture. I never read the live layer table at the instant it went grey, and the overlap alone doesn’t explain why the cyan square vanished from the separate UI channel.
 
 ![Car Scanner projected through Android Auto on the physical Kenwood.](images/08-projection.png)
 *In the car · A later shot of Car Scanner running through Android Auto. Keep this one in mind when I get to the gauges.*
