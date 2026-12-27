@@ -1,4 +1,4 @@
-# Publishing the Liberty build log
+# Publishing Headunit Hacking
 
 Edit [docs/README.md](docs/README.md). GitHub displays that file directly. The [Pages workflow](.github/workflows/pages.yml) renders the same text with the chapter list, code highlighting and photo captions.
 
@@ -17,7 +17,7 @@ Open `_site/index.html`. The preview works from disk and links to the skills in 
 
 1. Push this repository to GitHub with `main` as the default branch. Check the commit email before pushing.
 2. Under **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the [publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-3. Open **Actions → Publish Liberty → Run workflow**, select **main** and run it.
+3. Open **Actions → Publish Headunit Hacking → Run workflow**, select **main** and run it.
 4. Open the deployment URL from the run. Check the photo links and the links in the sharing section. Use that URL for social posts and the repo’s **About → Website** field.
 
 For subsequent releases, push the changes and repeat step 3. A push updates files visible on GitHub immediately. Only a manual workflow run updates the Pages site.

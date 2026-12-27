@@ -1,4 +1,4 @@
-name: Publish Liberty
+name: Publish Headunit Hacking
 
 on:
   workflow_dispatch:

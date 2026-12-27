@@ -1,4 +1,4 @@
-"""Render the Liberty build log from the same Markdown GitHub displays."""
+"""Render Headunit Hacking from the same Markdown GitHub displays."""
 import argparse
 import hashlib
 from html import escape
@@ -13,6 +13,7 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import PythonLexer
 
 DOCS = Path(__file__).resolve().parent
+SITE_NAME = "Headunit Hacking"
 SITE = DOCS.parent / "_site"
 PICTURE = re.compile(r"^!\[(.*?)\]\((images/\d{2}-[a-z0-9-]+\.png)\)\n\*(.*?)\*$", re.M)
 CHAPTERS = (
@@ -68,7 +69,7 @@ def metadata(title, photos, base):
         f'<meta name="description" content="{escape(SUMMARY)}">',
         '<meta property="og:type" content="article">',
         '<meta property="og:locale" content="en_AU">',
-        '<meta property="og:site_name" content="Liberty STi V5">',
+        f'<meta property="og:site_name" content="{SITE_NAME}">',
         f'<meta property="og:title" content="{escape(title)}">',
         f'<meta property="og:description" content="{escape(SUMMARY)}">',
         '<meta name="twitter:card" content="summary_large_image">',
@@ -148,12 +149,12 @@ def render(article, photos, base="", repo="", webp=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)}</title>
+<title>{SITE_NAME} | {escape(title)}</title>
 {metadata(title, photos, base)}
 <style>{css}</style>
 </head>
 <body id="top"><div class="progress"></div>
-<header><div><a href="#top"><i aria-hidden="true"></i>LIBERTY <em>STi</em></a>
+<header><div><a href="#top"><i aria-hidden="true"></i>Headunit <em>Hacking</em></a>
 <span>KENWOOD &nbsp; / &nbsp; DMX1029BT-M</span><a href="#contents">CONTENTS ↓</a></div></header>
 <div class="wrap"><main>
 <div class="intro"><p>2005 SUBARU LIBERTY 3.0R &nbsp; / &nbsp; V5.0</p>

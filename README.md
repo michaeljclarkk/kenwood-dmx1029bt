@@ -1,6 +1,6 @@
-# Liberty STi V5 / Android Auto on a Kenwood DMX1029BT
+# Headunit Hacking / Android Auto on a Kenwood DMX1029BT
 
-I wanted a Subaru splash screen on my Kenwood DMX1029BT-M. I ended up with wired Android Auto, a native Liberty interface and a dashboard talking directly to my OBD adapter.
+I wanted a Subaru splash screen on my Kenwood DMX1029BT-M. I ended up with wired Android Auto, my own Liberty STi V5 interface and a dashboard talking directly to my OBD adapter.
 
 **[Read the build log](https://michaeljclarkk.github.io/kenwood-dmx1029bt/)** · [Try the skills](embedded-development-skills/README.md) · [Run the bench examples](#run-the-examples)
 
