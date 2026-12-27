@@ -33,7 +33,7 @@ I’d seen [this video](https://www.youtube.com/watch?v=LRZV2Y-V_CI) and figured
 
 When I came back to it I had a slightly different question. **Which file does the headunit actually open when I turn the key?**
 
-For anyone following along on XDA, my Information screen says **DMX1029BT-M**. The [Group B update](https://www.kenwood.com/cs/ce/mm/firmware/2023/2023a/eng.html) I worked from is `DMX129_04`, MPG `2510200001`. [Kenwood’s Australian spec sheet](https://www.kenwood.com/au/car/visual_navigation/dmx1029bt/) lists Mirroring OB for Android. Mine didn’t come with Android Auto.
+My Information screen says **DMX1029BT-M**. The [Group B update](https://www.kenwood.com/cs/ce/mm/firmware/2023/2023a/eng.html) I worked from is `DMX129_04`, MPG `2510200001`. [Kenwood’s Australian spec sheet](https://www.kenwood.com/au/car/visual_navigation/dmx1029bt/) lists Mirroring OB for Android. Mine didn’t come with Android Auto.
 
 The application runs on an Allwinner F133 under Melis. That gave me a 64-bit RISC-V application, the Orange GUI, a bunch of loadable modules and drivers, and eventually a second, completely different instruction set to deal with on the Bluetooth DSP.
 
