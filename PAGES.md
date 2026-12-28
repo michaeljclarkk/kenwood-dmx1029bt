@@ -26,4 +26,6 @@ For subsequent releases, push the changes and repeat step 3. A push updates file
 
 Each photo in [the review list](docs/images.sha256) has a caption and a corresponding full-size PNG. If a photo changes, review the new file and its metadata before committing, then update just its SHA-256 entry. The build stops on a mismatch. Keep figure numbers in order.
 
-The live build serves smaller WebP files for the larger photos. Tapping a photo opens the full PNG. The link preview for X, LinkedIn and Facebook uses [the launcher in the car](docs/images/13-liberty.png). The deployment job uploads only the generated page, the reviewed PNGs and the WebP files the page references.
+The live build serves smaller WebP files for the larger photos. Tapping a photo opens the full PNG. The link preview for X, LinkedIn and Facebook uses [the launcher in the car](docs/images/13-liberty.png).
+
+The deployment includes the article, the reviewed PNGs, the WebP files the page references and two files for the [interactive preview](docs/preview/). The build copies only `index.html` and `receiver.js` from that folder. Test the link under the headline, a swipe to Apps and the simulated OBD readings before publishing changes.

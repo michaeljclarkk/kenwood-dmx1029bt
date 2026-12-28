@@ -94,6 +94,26 @@ def metadata(title, photos, base):
     return "\n".join(tags)
 
 
+PREVIEW = """<section id="demo" aria-labelledby="demo-title">
+<h3 id="demo-title">Have a play with it</h3>
+<p>Swipe left, tap <strong>OBD</strong> and change <strong>Cruise</strong> to <strong>High RPM</strong>.
+Or tap the clock and see what happens.</p>
+<iframe title="Liberty STi V5 interactive headunit" src="preview/index.html" loading="lazy" allowfullscreen></iframe>
+<a href="preview/index.html" target="_blank" rel="noopener">Open full size ↗</a>
+<p>I redrew the factory graphics for this demo. The engine readings are simulated. In the car, my phone supplies the Android Auto screen.</p>
+</section>"""
+
+
+def preview_files():
+    files = {}
+    for name in ("preview/index.html", "preview/receiver.js"):
+        source = DOCS / name
+        if source.parent.is_symlink() or source.is_symlink():
+            raise ValueError(f"Unexpected preview link at {name}")
+        files[name] = source.read_bytes()
+    return files
+
+
 def render(article, photos, base="", repo="", webp=False):
     title, strap, body = article.strip().split("\n\n", 2)
     title = title.removeprefix("# ")
@@ -132,6 +152,7 @@ def render(article, photos, base="", repo="", webp=False):
     html = re.sub(r'<p><img src="(images/[^"]+)"[^\n]+\n<em>.*?</em></p>', figure, html)
     html = re.sub(r"(?:<figure [\s\S]*?</figure>\s*)+", group, html)
     html = re.sub("<h2>(.*?)</h2>", chapter, html)
+    html = html.replace('<h2 id="s0">', PREVIEW + '\n<h2 id="s0">', 1)
     if len(nav) != len(CHAPTERS) or html.count("<figure ") != len(photos):
         raise ValueError("Check the chapter list and figure markup")
     html = html.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
@@ -159,6 +180,7 @@ def render(article, photos, base="", repo="", webp=False):
 <div class="wrap"><main>
 <div class="intro"><p>2005 SUBARU LIBERTY 3.0R &nbsp; / &nbsp; V5.0</p>
 <h1>{escape(lead)}.<br><span>{escape(rest)}</span></h1>
+<a class="try" href="#demo">Try the touchscreen ↓</a>
 </div>
 <article>{html}</article>
 <footer><a href="#top">Back to the start ↑</a><a href="{skills}">Eight skills ↗</a>
@@ -190,10 +212,11 @@ def main():
     article = (DOCS / "README.md").read_text(encoding="utf-8")
     photos = reviewed_images(article)
     html = render(article, photos, args.base_url, args.repository_url, args.webp)
-    if SITE.is_symlink() or (SITE / "images").is_symlink():
+    if SITE.is_symlink() or (SITE / "images").is_symlink() or (SITE / "preview").is_symlink():
         raise ValueError("Refusing a linked output directory")
     (SITE / "images").mkdir(parents=True, exist_ok=True)
-    output = {"index.html": html.encode("utf-8"), **photos}
+    (SITE / "preview").mkdir(exist_ok=True)
+    output = {"index.html": html.encode("utf-8"), **photos, **preview_files()}
     for name, data in output.items():
         dest = SITE / name
         if dest.is_symlink():
