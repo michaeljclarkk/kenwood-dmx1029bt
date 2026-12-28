@@ -4,7 +4,11 @@ I wanted a Subaru splash screen on my Kenwood DMX1029BT-M. I ended up with wired
 
 **[Read the build log](https://michaeljclarkk.github.io/kenwood-dmx1029bt/)** · [Try the skills](embedded-development-skills/README.md) · [Run the bench examples](#run-the-examples)
 
-[![The Liberty STi home screen running on the Kenwood in my car.](docs/images/13-liberty.png)](https://michaeljclarkk.github.io/kenwood-dmx1029bt/)
+<p align="center">
+  <a href="https://michaeljclarkk.github.io/kenwood-dmx1029bt/">
+    <img src="assets/kenwood-before-after.png" width="512" alt="My Kenwood DMX1029BT before and after. The factory home screen has five icons and an empty bottom-right corner. My Liberty STi interface puts Android Auto in that spot.">
+  </a>
+</p>
 
 I wrote up how I found the right bitmap, ran bits of the native RV64 code on my PC, got a picture over USB and worked out why the stereo was sending my phone 19.62 seconds of silence.
 
