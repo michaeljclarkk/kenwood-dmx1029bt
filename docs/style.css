@@ -1,17 +1,3 @@
-.intro .try, #demo a {
-  display: inline-block;
-  color: var(--hot);
-  font-weight: 650;
-  margin-top: 1em;
-}
-#demo iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 932 / 704;
-  border: 0;
-}
-#demo p:last-child { margin-top: 8px; color: #b8beca; font-size: 15px }
-@media print { #demo, .intro .try { display: none } }
 article > p:first-child > strong:only-child {
   display: block;
   padding: 13px 16px;

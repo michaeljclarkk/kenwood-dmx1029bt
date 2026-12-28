@@ -11,7 +11,6 @@ class Page(HTMLParser):
         self.ids = set()
         self.links = []
         self.images = []
-        self.frames = []
         self.meta = {}
 
     def handle_starttag(self, tag, attrs):
@@ -24,8 +23,6 @@ class Page(HTMLParser):
             self.images.append(attr["src"])
         if tag == "a":
             self.links.append(attr["href"])
-        if tag == "iframe":
-            self.frames.append(attr["src"])
         if tag == "meta":
             self.meta[attr.get("property") or attr.get("name")] = attr.get("content")
         if tag == "link" and attr.get("rel") == "canonical":
@@ -45,12 +42,6 @@ def check(base, repo):
             raise ValueError(f"Wrong {key} URL")
 
     expected = {"index.html"}
-    if page.frames != ["preview/index.html"] or "#demo" not in page.links or page.frames[0] not in page.links:
-        raise ValueError("Missing touchscreen demo or link")
-    for name in ("preview/index.html", "preview/receiver.js"):
-        if Path(name).read_bytes() != (docs / name).read_bytes():
-            raise ValueError(f"Unexpected demo content in {name}")
-        expected.add(name)
     lines = (docs / "images.sha256").read_text(encoding="ascii").splitlines()
     if len(page.images) != len(lines) or len(lines) != 18:
         raise ValueError("Missing or extra images")
