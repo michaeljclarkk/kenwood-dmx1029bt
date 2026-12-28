@@ -497,18 +497,34 @@ If you’ve worked on one of these F133 units, I’m particularly interested in 
 
 ## One last thing about that email
 
-Have a look at the first row.
+Remember that bloody button combination I couldn’t find?
+
+I found three.
+
+I traced the touch rectangles and tap counters in Kenwood’s stock `2510200001` app. **All three hidden menu sequences worked on my DMX1029BT-M.**
+
+| Start on | Tap in this order | Opens |
+| --- | --- | --- |
+| **Settings** (the four-item menu) | Top right ×3 → bottom left ×2 → top right ×1 | Security |
+| **System** | Top left ×3 → bottom left ×3 → top left ×2 | Alternate version information |
+| **Information** | Top left ×5 → bottom right ×6 | AppUP+ software update screen |
+
+Six taps on the Settings screen. That’s all it took to get into the menu I’d been looking for.
+
+**The USB logo import is a hidden factory Kenwood feature.** It works on my unit. I gave it a shortcut in Liberty. Have a look at the first row.
 
 ![The Liberty Other settings preview showing the Startup logo shortcut.](images/18-startup.png)
 *Browser mockup · Settings → Other, scrolled down one page.*
 
-I added the shortcut in Liberty. **The USB logo import is a hidden factory Kenwood feature.** It works on my unit.
+My shortcut sends action 13 to Kenwood’s **Security** panel. The row callback at `+0x8F272` in the packed app gave me two choices, **User Update Logo** and **BT Friendly Name**.
 
-I followed action 13 into the existing Security panel. In the packed app the row callback at `+0x8F272` took me through **User Update Logo → Opening Logo**. With six dummy entries in the test, the native picker built a three-by-three grid and reached confirmation 12108.
+How do I type in a Bluetooth name? Apparently, with a text file. **Change BT Name** went looking for `Y23ENTRY_BTNAME.txt` in the root of the USB drive. A dummy file got me to confirmation 12271 in the emulator.
+
+I followed **User Update Logo → Opening Logo**. With six dummy entries in the test, the native picker built a three-by-three grid and reached confirmation 12108.
 
 > Select this logo from USB memory?
 
-That’s where the replay stopped. In the car I can actually change the startup logo from USB. The Subaru logo in the boot photo went in the long way, by replacing the bitmap in the firmware.
+That’s where the replay stopped. The Subaru logo in the boot photo went in the long way, by replacing the bitmap in the firmware.
 
 So yeah. There was a menu.
 
